@@ -13,6 +13,14 @@ Download and place this checkpoint as `inference_output/finetune_self_training/c
   :---:|:---:|:---:|:---:|:---:|:---:
   [BOBSL](https://www.robots.ox.ac.uk/~vgg/data/bobsl) | 77.22 | 81.39 | 75.03 | 63.81 | [download](https://drive.google.com/file/d/1TcloBzQt2TQkJ9zNxHE7js0G_Qpq6HXh/view)
 
+## SAT+ subtitles (BOBSL)
+Signing-aligned BOBSL subtitles produced by our model (SAT+, 1.37M subtitles in 2,236 episodes) are provided as timings only in
+[`data/bobsl_sat_plus_timings.json.gz`](data/bobsl_sat_plus_timings.json.gz)
+(`{episode: [[start, end], ...]}`, `HH:MM:SS.mmm`). The subtitle text is not redistributed: subtitle `i` of an episode
+corresponds to subtitle `i` of the official BOBSL v1.4 `audio_aligned_heuristic_correction` file, or of `auto_sat_aligned`
+for episodes without one ([BOBSL download page](https://www.robots.ox.ac.uk/~vgg/data/bobsl/)).
+[LiTFiE](https://github.com/art-jang/LiTFiE) provides `scripts/prepare_bobsl.py`, which rebuilds the full SAT+ subtitles from these files.
+
 ## Train
 ```bash
 # pretrain with word data
@@ -40,11 +48,13 @@ This repository is built using [subtitle_align](https://github.com/hannahbull/su
 ## Citation
 If our work is useful for you, please cite the following paper:
 ```bibtex
-@article{jang2025deep,
+@article{jang2026deep,
   title={Deep Understanding of Sign Language for Sign to Subtitle Alignment},
   author={Jang, Youngjoon and Choi, Jeongsoo and Ahn, Junseok and Chung, Joon Son},
-  journal={arXiv preprint arXiv:2503.03287},
-  year={2025}
+  journal={IEEE Transactions on Multimedia},
+  volume={28},
+  pages={7647--7659},
+  year={2026}
 }
 ```
 
